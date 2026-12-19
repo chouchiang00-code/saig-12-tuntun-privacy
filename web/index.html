@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>授权与隐私 · 豚豚互助</title>
+  <link rel="icon" href="/dolphin.svg"><link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="bar">
+    <div class="brand"><img src="/dolphin.svg" alt=""><strong>豚豚互助</strong><span>授权与隐私</span></div>
+    <nav hidden id="nav" aria-label="主人工作台">
+      <a href="#settings">授权设置</a><a href="#approvals">审批箱<i id="count"></i></a><a href="#shield">防骚扰</a><a href="#audit">脱敏审计</a>
+    </nav>
+    <div hidden id="identity" class="person"><b>屿</b><span>小屿<small>主人 A</small></span><button class="iconbtn" id="logout" title="退出登录" aria-label="退出登录"></button></div>
+  </div>
+</header>
+<main id="entry" hidden>
+  <div class="auth">
+    <div class="welcome">
+      <svg class="protectionArt" viewBox="0 0 460 228" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shell" x2=".6" y2="1"><stop stop-color="#73bfff"/><stop offset=".5" stop-color="#356df7"/><stop offset="1" stop-color="#1c47bd"/></linearGradient>
+    <linearGradient id="rim" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8cbcff"/></linearGradient>
+    <radialGradient id="pool"><stop stop-color="#5a90e9" stop-opacity=".45"/><stop offset="1" stop-color="#668adc" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="226" cy="207" rx="109" ry="14" fill="url(#pool)"/>
+  <g fill="none" stroke-linecap="round">
+   <ellipse cx="229" cy="124" rx="185" ry="60" stroke="#fcfeff" stroke-width="2" transform="rotate(-8 229 124)"/>
+   <ellipse cx="230" cy="120" rx="156" ry="75" stroke="#87b8ff" stroke-width="1.6" stroke-dasharray="3 7" transform="rotate(15 230 120)"/>
+   <path d="M59 56h14m-7-7v14m233-27h9m-4.5-4.5v9m68 123h14m-7-7v14M120 199h10m-5-5v10" stroke="#82aefc" stroke-width="3"/>
+  </g>
+  <g fill="#fff"><circle cx="67" cy="145" r="4"/><circle cx="346" cy="51" r="5"/><circle cx="144" cy="49" r="4"/></g>
+  <g transform="translate(228 14)">
+   <path d="M0 8C-20 22-43 31-74 36v44q1 70 74 105 73-36 74-105V36Q30 30 0 8" fill="#7cb4ff" opacity=".5" transform="translate(3 5)"/>
+   <path d="M0 8C-20 22-43 31-74 36v44q1 70 74 105 73-36 74-105V36Q30 30 0 8" fill="url(#rim)" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/>
+   <path d="M0 18Q-26 36-65 43v37q1 63 65 95 64-32 65-95V43Q26 36 0 18" fill="url(#shell)"/>
+   <path d="M0 18Q26 36 65 43v37q-1 63-65 95Z" fill="#164cda" opacity=".35"/>
+   <path d="M-20 87V72a20 20 0 0 1 40 0v15" stroke="#fbfeff" stroke-width="9" fill="none"/>
+   <rect x="-32" y="83" width="64" height="50" rx="10" fill="#1641b4" opacity=".45"/>
+   <rect x="-32" y="79" width="64" height="50" rx="10" fill="#fff"/>
+   <circle cy="100" r="7" fill="#2756da"/><path d="M0 102v11" stroke="#2756da" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(319 146)">
+   <circle r="31" fill="#1d9e8b" opacity=".22" cy="4"/><circle r="31" fill="#12be99" stroke="#fff" stroke-width="4"/>
+   <path d="m-12 0 8 8 16-16" stroke="white" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(77 92) rotate(-8)">
+   <rect x="-7" y="-5" width="82" height="60" rx="11" fill="#8cbfff" opacity=".32"/>
+   <rect x="-7" y="-9" width="82" height="60" rx="11" fill="white"/>
+   <circle cx="15" cy="15" r="7" fill="#6595fa"/><path d="M2 36q1-12 13-12t13 12" fill="#6595fa"/>
+   <path d="M39 15h22M39 26h14" stroke="#c0d5fd" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(350 78) rotate(8)">
+   <rect x="-9" y="-6" width="67" height="34" rx="11" fill="#fff"/>
+   <g fill="#f4aa46"><circle cx="10" cy="11" r="4"/><circle cx="24" cy="11" r="4"/><circle cx="38" cy="11" r="4"/></g>
+  </g>
+</svg>
+      <h1>每次分享，都由你决定。</h1>
+      <p>在这里设置公开范围、核对单次申请，<br>也能随时撤销还未使用的授权。</p>
+    </div>
+    <form id="login" class="card sign">
+      <div class="overline">主人工作台</div>
+      <h2>验证主人身份</h2>
+      <p>请输入本机启动窗口显示的主人验证码。</p>
+      <label>主人验证码<input id="pin" type="password" autocomplete="off" minlength="1" maxlength="128" required placeholder="输入验证码"></label>
+      <button class="primary full" type="submit">进入工作台</button>
+      <p class="error" role="alert"></p>
+      <a class="guestlink" target="_blank" rel="noopener" href="/guest">以访客身份打开独立窗口 ↗</a>
+    </form>
+  </div>
+</main>
+<main id="work" hidden>
+  <div class="pagehead">
+    <div><h1 id="title"></h1><p id="intro"></p></div>
+    <div class="openbox">
+      <select id="visitor" aria-label="选择独立访客"></select><button id="open" class="primary"></button>
+    </div>
+  </div>
+  <div id="view"></div>
+  <footer><span id="connection"></span><span id="model"></span><span>本机演示 · 全部为虚构数据</span></footer>
+</main>
+<div id="offline" class="offline" role="alert" hidden>连接中断，敏感操作暂停。<button>重新连接</button></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="dialog"></dialog>
+</body></html>
+

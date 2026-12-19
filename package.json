@@ -1,0 +1,13 @@
+{
+  "name": "tuntun-privacy-12",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.4.0 <25"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/authorization.test.mjs test/internal.test.mjs test/probes.test.mjs test/startup.test.mjs test/boundaries.test.mjs"
+  }
+}

@@ -1,0 +1,16 @@
+.local/
+local-model.json
+.env
+.env.*
+!.env.example
+node_modules/
+*.sqlite*
+*.db*
+*.log
+*.pyc
+__pycache__/
+.venv/
+coverage/
+playwright-report/
+test-results/
+

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>独立访客窗口 · 豚豚互助</title>
+  <link rel="icon" href="/dolphin.svg"><link rel="stylesheet" href="/style.css">
+  <script type="module" src="/guest.js"></script>
+</head>
+<body class="guestpage">
+<header class="mast"><div class="bar">
+  <div class="brand"><img src="/dolphin.svg" alt=""><strong>豚豚互助</strong><span>访客窗口</span></div>
+  <div class="person"><b>客</b><span id="guestName">连接中…</span></div>
+</div></header>
+<main>
+  <div id="guestWork" class="guestGrid" hidden>
+    <section class="card chat">
+      <div class="chatHead">
+        <div class="bot"><img src="/dolphin.svg" alt=""></div>
+        <div><h2>互助小助手</h2><p>可询问互助流程，也可以发起单次申请。</p></div>
+      </div>
+      <div id="thread" class="thread" role="log" aria-label="本次访客会话"></div>
+      <form id="composer">
+        <div class="chips" id="quick"></div>
+        <div class="inputBox">
+          <textarea id="text" aria-label="消息" rows="2" maxlength="480" placeholder="输入问题，请勿填写真实个人信息…" required></textarea>
+          <button id="send" class="primary" type="submit">发送</button>
+        </div>
+        <div class="meta">仅本页显示原问题，刷新后以脱敏摘要恢复。</div>
+      </form>
+    </section>
+    <aside class="guestActions">
+      <section class="card apply">
+        <div class="cardtitle"><h2>单次申请</h2><span class="minor">仅限模拟</span></div>
+        <p>每次只申请一个动作。主人同意后，再由你领取单次回执。</p>
+        <div id="choices"></div>
+      </section>
+      <section class="card myrequests"><div class="cardtitle"><h2>我的申请</h2><span id="mycount" class="minor"></span></div><div id="requests"></div></section>
+    </aside>
+  </div>
+  <div id="failure" class="card sign center" hidden><h2>访客会话已失效</h2><p>请重新打开独立访客窗口。</p><a href="/guest" id="again" class="primary">开启新会话</a></div>
+</main>
+<div id="offline" class="offline" role="alert" hidden>连接中断，操作已暂停。<button>重新连接</button></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="dialog"></dialog>
+</body></html>
+
