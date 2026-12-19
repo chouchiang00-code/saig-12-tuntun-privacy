@@ -168,13 +168,17 @@ export function createApp(options = {}) {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const port = Number(process.env.PORT || 8012);
+  let port = Number(process.env.PORT || 8012);
   const { server, pin } = createApp();
   server.on('error', e => {
-    console.error(e.code === 'EADDRINUSE' ? '端口已占用，请修改 PORT 或关闭原服务。' : '启动失败，请检查端口和数据目录。');
+    if (!process.env.PORT && ['EADDRINUSE','EACCES'].includes(e.code) && port < 65400) {
+      port = port===8012 ? 8312 : port+100;
+      server.listen(port, '127.0.0.1');return;
+    }
+    console.error(e.code === 'EADDRINUSE' ? '指定端口已占用，请修改 PORT。' : '启动失败，请检查端口和数据目录。');
     process.exitCode = 1;
   });
-  server.listen(port, '127.0.0.1', () => {
+  server.once('listening', () => {
     console.log('豚豚互助 · 授权与隐私    http://127.0.0.1:' + server.address().port);
     console.log('本机主人验证码（请勿发给访客）  ' + pin);
     console.log('访客独立入口    http://127.0.0.1:' + server.address().port + '/guest');
@@ -185,5 +189,6 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
       });
     }
   });
+  server.listen(port, '127.0.0.1');
 }
 
